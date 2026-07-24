@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning App</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f2f2f2;
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+h1{
+    text-align:center;
+    color:#2196F3;
+}
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    background:#2196F3;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#1976D2;
+}
+#result{
+    margin-top:20px;
+    font-size:20px;
+    text-align:center;
+    color:green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Learning Quiz App</h1>
+
+<div id="quiz">
+
+<h3 id="question"></h3>
+
+<button onclick="checkAnswer(0)" id="btn0"></button>
+<button onclick="checkAnswer(1)" id="btn1"></button>
+<button onclick="checkAnswer(2)" id="btn2"></button>
+<button onclick="checkAnswer(3)" id="btn3"></button>
+
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const quiz = [
+{
+question:"What is HTML?",
+options:[
+"Programming Language",
+"Markup Language",
+"Database",
+"Operating System"
+],
+answer:1
+},
+{
+question:"What does CSS do?",
+options:[
+"Adds Style",
+"Stores Data",
+"Runs Server",
+"Creates Database"
+],
+answer:0
+},
+{
+question:"JavaScript is used for?",
+options:[
+"Styling",
+"Adding Interactivity",
+"Database",
+"Operating System"
+],
+answer:1
+}
+];
+
+let current=0;
+let score=0;
+
+function loadQuestion(){
+
+document.getElementById("question").innerHTML=quiz[current].question;
+
+for(let i=0;i<4;i++){
+document.getElementById("btn"+i).innerHTML=quiz[current].options[i];
+}
+
+}
+
+function checkAnswer(choice){
+
+if(choice===quiz[current].answer){
+score++;
+}
+
+current++;
+
+if(current<quiz.length){
+loadQuestion();
+}else{
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").innerHTML=
+"Your Score: "+score+" / "+quiz.length;
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
